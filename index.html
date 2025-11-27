@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sanskriti Chatbot</title>
+</head>
+<style>
+   * {
+      box-sizing: border-box;
+    }
+  body{
+  background-color:#1f2d3d;
+ display: flex;
+ flex-direction: column;
+ font-family: sans-serif;
+ margin:0;
+ height: 100vh;
+}
+h1{
+  color: whitesmoke;
+  background-color:navy;
+  white-space: nowrap;
+  font-size: 4vw;
+  margin: 0;
+  padding: 10px;
+}
+.logo {
+  display: flex;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap: 15px;
+  text-align: auto;
+  padding: 10px 20px ;
+}
+.logo img {
+  height:70px;
+  width: 90px;
+}
+ul{
+  list-style-type: none;
+  margin:20px;
+  padding: 0px;
+  width: 200px;
+  background-color: #1f2d3d;;
+}
+  li a{
+ display: block;
+ color: whitesmoke;;
+ padding:8px 16px ;
+ text-decoration: none;
+ border: 20px;
+ margin: 8px;
+}
+li a:hover{
+  background-color:cornflowerblue ;
+  color:whitesmoke;
+}
+.chat-area {
+      flex: 1;
+      background-color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 15px;
+      padding-right: 10px;
+    }
+
+    .message {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      max-width: 75%;
+    }
+
+    .user {
+      background-color:green;
+      align-self: flex-end;
+      color: white;
+    }
+
+    .bot {
+      background-color: #95a5a6;
+      align-self: flex-start;
+      color: black;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+    }
+
+    .input-area input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      font-size: 1em;
+    }
+
+    .input-area button {
+      padding: 10px 16px;
+      border: none;
+      background-color: cornflowerblue;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .input-area button:hover {
+      background-color: royalblue;
+    }
+
+    /* Responsive for Mobile */
+    @media (max-width: 768px) {
+      .main-container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 10px;
+      }
+
+      .chat-area {
+        padding: 15px;
+      }
+
+      .logo h1 {
+        font-size: 4vw;
+      }
+    }
+</style>
+<body>
+<div class="logo">
+  <img src="sse.png">
+  <h1>SANSKRITI GROUP OF INSTITUTIONS</h1>
+</div>
+<div class="content-wrapper">
+    <div class="sidebar">
+  <ul class="sidebar">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">FAQs</a></li>
+    <li><a href="#">Events</a></li>
+    <li><a href="#">Timetable</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Links</a></li>
+    <li><a href="#">College Website</a></li>
+    <li><a href="#">Results Portal</a></li>
+    <li><a href="#">Online Fees Payment</a></li>
+    <li><a href="#">Library Portal</a></li>
+    <li><a href="#">Placement Cell Page</a></li>
+  </ul>
+   <div class="chat-area">
+      <div class="messages" id="chat">
+        <div class="message bot">Hello! How can I assist you today?</div>
+      </div>
+      <div class="input-area">
+        <input type="text" id="userInput" placeholder="Type your message..." />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const message = input.value.trim();
+      if (!message) return;
+
+      const chat = document.getElementById("chat");
+
+      // User message
+      const userMsg = document.createElement("div");
+      userMsg.className = "message user";
+      userMsg.textContent = message;
+      chat.appendChild(userMsg);
+
+      // Bot reply (placeholder)
+      const botMsg = document.createElement("div");
+      botMsg.className = "message bot";
+      botMsg.textContent = "Thanks for your message! We'll get back to you soon.";
+      setTimeout(() => {
+        chat.appendChild(botMsg);
+        chat.scrollTop = chat.scrollHeight;
+      }, 500);
+
+      input.value = "";
+      chat.scrollTop = chat.scrollHeight;
+    }
+  </script>
+</body>
+</html>
